@@ -1,9 +1,9 @@
 {
   "name": "boxtape",
-  "version": "0.0.16",
+  "version": "0.0.17",
   "license": "MIT",
-  "repository": "git@github.com:taylrun/boxtape.git",
-  "author": "Taylor Goolsby <14286600+taylrun@users.noreply.github.com>",
+  "repository": "git@github.com:taylorgoolsby/boxtape.git",
+  "author": "Taylor Goolsby <14286600+taylorgoolsby@users.noreply.github.com>",
   "description": "A tape testing framework with defaults",
   "keywords": [
     "tape",
