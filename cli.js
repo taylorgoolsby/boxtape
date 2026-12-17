@@ -1,12 +1,7 @@
+
 #!/usr/bin/env node
 
 import { spawn } from 'child_process'
-import path, { dirname } from 'path'
-import { fileURLToPath } from 'url'
-
-const __dirname = dirname(fileURLToPath(import.meta.url))
-const binPath = path.resolve(__dirname, 'node_modules', '.bin')
-const newPath = `${binPath}:${process.env.PATH}`
 
 const tapeArgs = process.argv.slice(2)
 const quiet = tapeArgs.includes('--quiet')
@@ -14,20 +9,15 @@ const args = tapeArgs.filter((arg) => arg !== '--quiet')
 
 const env = {
   ...process.env,
-  PATH: newPath,
+  FORCE_COLOR: '1',
 }
 
-const tape = spawn(path.join(binPath, 'tape'), args, { env })
+const tape = spawn('tape', args, { env })
 
 const formatter = spawn(
-  path.join(binPath, 'tap-pretty'),
+  'tap-pretty',
   quiet ? ['--quiet'] : [],
-  {
-    env: {
-      ...env,
-      FORCE_COLOR: '1',
-    },
-  }
+  { env }
 )
 
 tape.stdout.pipe(formatter.stdin)
