@@ -1,6 +1,6 @@
 {
   "name": "boxtape",
-  "version": "0.0.21",
+  "version": "0.0.22",
   "license": "MIT",
   "repository": "git@github.com:taylorgoolsby/boxtape.git",
   "author": "Taylor Goolsby <14286600+taylorgoolsby@users.noreply.github.com>",
@@ -23,21 +23,25 @@
   "files": [
     "cli.js",
     "boxtape.js",
-    "boxtape.d.ts",
-    "patches/"
+    "boxtape.d.ts"
   ],
   "scripts": {
     "test": "node cli.js tests/main.test.js && echo 'pass'",
     "test-quiet": "node cli.js tests/main.test.js --quiet && echo 'pass'",
     "test-fail": "node cli.js tests/fail.test.js && echo 'pass'",
     "test-fail-quiet": "node cli.js tests/fail.test.js --quiet && echo 'pass'",
-    "prepublishOnly": "npm run test",
-    "postinstall": "patch-package"
+    "prepublishOnly": "npm run test"
   },
   "dependencies": {
-    "patch-package": "^8.0.1",
-    "tap-pretty-with-errors": "0.0.8",
-    "tape": "5.6.4"
+    "tape": "5.6.4",
+    "colorette": "2.0.16",
+    "diff": "5.0.0",
+    "difflet": "1.0.1",
+    "figures": "3.2.0",
+    "js-yaml": "4.1.0",
+    "minimist": "1.2.6",
+    "pretty-ms": "7.0.1",
+    "through2": "4.0.2"
   },
   "devDependencies": {
     "@types/tape": "^5.6.0",
