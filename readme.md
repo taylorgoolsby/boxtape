@@ -14,7 +14,7 @@ npm install @types/tape
 ```
 
 ```shell
-boxtape tests/**/*.js
+boxtape tests/**/*.test.js --quiet
 ```
 
 ```js
